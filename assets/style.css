@@ -91,6 +91,11 @@ p { margin: 0; }
 .shots .zoom { border-radius: 18px; }
 .zoom img { transition: opacity 0.15s; }
 .zoom:hover img { opacity: 0.85; }
+/* Aucun carré autour des captures, ni au toucher ni après le clic ; au
+   clavier, l'image choisie s'éclaire comme au survol. */
+.zoom { -webkit-tap-highlight-color: transparent; }
+.zoom:focus-visible { outline: none; }
+.zoom:focus-visible img { opacity: 0.85; }
 .viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: rgba(6, 7, 11, 0.98); color: var(--text); }
 .viewer[open] { display: flex; align-items: center; justify-content: center; gap: 24px; }
 .viewer::backdrop { background: transparent; }
