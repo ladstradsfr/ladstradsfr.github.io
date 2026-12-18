@@ -19,7 +19,7 @@
         : '',
       size: apk ? `${Math.round(apk.size / (1024 * 1024))} Mo` : '',
       sha256: apk && apk.digest ? apk.digest.replace(/^sha256:/, '') : '',
-      notes: (release.body || '').trim(),
+      notes: (release.body || '').replace(/\*\*/g, '').trim(),
     };
     for (const element of targets) {
       const value = values[element.dataset.release];
